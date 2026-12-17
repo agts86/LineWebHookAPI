@@ -29,6 +29,13 @@
 - ネストは3階層以下（早期 return で浅くする）
 - SSR 前提機能（`getServerSideProps` 相当）は使用しない
 
+### useEffect の使用制限
+
+- `src/` と `tests/` では `useEffect` の直接使用を ESLint で禁止する。
+- 派生値はレンダー中に計算し、ユーザー操作はイベントハンドラー、データ取得は TanStack Query で扱う。
+- 表示時の画面遷移は `ClientRedirect`、認証更新タイマーは `useAutoRefresh` に集約する。
+- 新たに外部同期が必要な場合は用途を限定したフックかコンポーネントを作り、必要なファイルだけを `eslint.config.js` の例外に追加する。
+
 ## 4. チェックコマンド
 
 - `pnpm lint`

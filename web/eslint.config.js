@@ -6,6 +6,9 @@ import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import nextPlugin from "@next/eslint-plugin-next";
 
+const effectMessage =
+	"useEffect の直接使用は禁止です。派生値はレンダー中に計算し、データ取得は TanStack Query、画面遷移は ClientRedirect、外部同期は用途別フックを使ってください。";
+
 const commonRules = {
 	// === AGENTS.md 規約対応ルール ===
 
@@ -91,6 +94,27 @@ export default tseslint.config(
 		plugins,
 		settings,
 		rules: commonRules,
+	},
+
+	{
+		files: ["{src,tests}/**/*.{ts,tsx}"],
+		ignores: ["src/components/ui/ClientRedirect.tsx", "src/features/auth/useAutoRefresh.ts"],
+		rules: {
+			"@typescript-eslint/no-restricted-imports": [
+				"error",
+				{
+					paths: [
+						{
+							name: "react",
+							importNames: ["useEffect"],
+							allowTypeImports: true,
+							message: effectMessage,
+						},
+					],
+				},
+			],
+			"no-restricted-properties": ["error", { property: "useEffect", message: effectMessage }],
+		},
 	},
 
 	{

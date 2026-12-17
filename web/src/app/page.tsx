@@ -1,14 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { ClientRedirect } from "@/components/ui/ClientRedirect";
 
 export default function RootPage(): React.ReactElement {
-	const router = useRouter();
-
-	useEffect(() => {
-		router.replace("/dashboard/gourmet/location");
-	}, [router]);
-
-	return <></>;
+	return <ClientRedirect href="/dashboard/gourmet/location" method="replace" />;
 }
